@@ -2,25 +2,24 @@
 import { pgTable, text, integer, numeric } from 'drizzle-orm/pg-core';
 import { InferSelectModel, InferInsertModel } from 'drizzle-orm';
 import { createInsertSchema, createSelectSchema } from 'drizzle-zod';
-import { z } from 'zod';
 
 export const recipes = pgTable('recipes', {
   id: integer('id').primaryKey(),
   name: text('name').notNull(),
   ingredients: text('ingredients').array().notNull(),
   instructions: text('instructions').array().notNull(),
-  prepTimeMinutes: integer('prep_time_minutes'),
-  cookTimeMinutes: integer('cook_time_minutes'),
+  prep_timeMinutes: integer('prep_time_minutes'),
+  cook_time_minutes: integer('cook_time_minutes'),
   servings: integer('servings'),
   difficulty: text('difficulty'),
   cuisine: text('cuisine'),
-  caloriesPerServing: integer('calories_per_serving'),
+  calories_per_serving: integer('calories_per_serving'),
   tags: text('tags').array(),
-  userId: integer('user_id'),
+  user_id: integer('user_id'),
   image: text('image'),
   rating: numeric('rating', { precision: 3, scale: 1 }),
-  reviewCount: integer('review_count'),
-  mealType: text('meal_type').array(),
+  review_count: integer('review_count'),
+  meal_type: text('meal_type').array(),
 });
 
 // 👇 Export Types

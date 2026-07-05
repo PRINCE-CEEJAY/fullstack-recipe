@@ -5,6 +5,7 @@ import {
   SignUpButton,
   UserButton,
 } from '@clerk/nextjs';
+import { currentUser } from '@clerk/nextjs/server';
 import React from 'react';
 export default function ClerkProviderComponent({
   children,
@@ -23,7 +24,7 @@ export default function ClerkProviderComponent({
           </SignUpButton>
         </Show>
         <Show when='signed-in'>
-          <UserButton />
+          <h1>{currentUser.name}</h1>
         </Show>
       </header>
       {children}
